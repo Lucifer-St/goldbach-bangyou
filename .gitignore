@@ -3,3 +3,4 @@ MEMORY.md
 assets/
 .venv/
 __pycache__/
+.pytest_cache/

@@ -1,5 +1,5 @@
 Pillow>=9.1
-watchdog
-zstandard
-pywin32
+watchdog>=2.1
+zstandard>=0.18
+pywin32>=305; sys_platform == "win32"
 yt-dlp
