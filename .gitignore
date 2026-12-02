@@ -1,0 +1,5 @@
+AGENTS.md
+MEMORY.md
+assets/
+.venv/
+__pycache__/
