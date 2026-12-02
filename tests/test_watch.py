@@ -128,12 +128,16 @@ def test_tab(tmp_path):
     assert not (tmp_path / "dry.json").exists()
 
 
-def test_bounce_frames():
-    frames = watch.bounce_frames(watch.default_icon())
-    assert len(frames) == 40
-    assert min(h for _, h in frames) == 0
-    squashed = frames[0][0].size
-    assert squashed[0] > squashed[1]                    # 落地时是扁的
+def test_jelly_frames():
+    frames = watch.jelly_frames(watch.default_icon(), 0.3)
+    assert len(frames) == 24
+    widths = [f.width for f in frames]
+    heights = [f.height for f in frames]
+    assert max(widths) > 76 * 1.25 and min(widths) < 76 / 1.25    # 真的扁过也高过
+    for f in frames:                                               # 面积基本守恒
+        assert abs(f.width * f.height - 76 * 76) / (76 * 76) < 0.05
+    big = watch.jelly_frames(watch.default_icon(), watch.AMPS[-1])
+    assert max(f.width for f in big) > max(widths)                 # 连击幅度更大
 
 
 def test_watch_end_to_end(tmp_path, project, monkeypatch):
@@ -165,3 +169,17 @@ def test_watch_end_to_end(tmp_path, project, monkeypatch):
         got.append(watch.signals.get())
     assert got == ["Claude"]
     assert "开张" in (tmp_path / "state/status.txt").read_text(encoding="utf8")
+
+
+def test_clip_seconds(tmp_path, monkeypatch):
+    import wave
+    clip = tmp_path / "clip.wav"
+    with wave.open(str(clip), "wb") as out:
+        out.setnchannels(1)
+        out.setsampwidth(2)
+        out.setframerate(8000)
+        out.writeframes(b"\0\0" * 8000 * 12)
+    monkeypatch.setattr(watch, "AUDIO", clip)
+    assert watch.clip_seconds() == 12
+    monkeypatch.setattr(watch, "AUDIO", tmp_path / "missing.wav")
+    assert watch.clip_seconds() == watch.MAX_SECONDS

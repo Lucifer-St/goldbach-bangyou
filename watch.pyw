@@ -25,7 +25,8 @@ AUDIO = BASE / "assets/bangyou.wav"
 STOP = STATE / "stop"            # install.py --uninstall 放下这张"打烊"牌，监听器看到就收摊
 MUTEX = "Local\\GoldbachBangyouWatcher"
 MAX_SECONDS = 30
-BOUNCE = 0.84                    # 一次弹跳的秒数，连击时会变快
+WOBBLE = 0.34                    # 压扁一下再拉高一下的秒数，连击时会变快
+AMPS = [0.30, 0.345, 0.39, 0.42]  # 连击 ×1、×2、×3、×4 及以上时的形变幅度
 
 # 0.94 本体，以及中文念法。0.941、10.94、1.0.94 这些冒牌货一律不认。
 NUMBER = re.compile(r"(?<![\d.])0\.94(?!\d|\.\d)|零点九四")
@@ -308,7 +309,7 @@ def watch():
             pending.pop(key, None)
 
 
-# ---------------------------------------------------------------- 弹跳小人
+# ---------------------------------------------------------------- 果冻小人
 
 def clip_seconds():
     try:
@@ -318,16 +319,20 @@ def clip_seconds():
         return MAX_SECONDS
 
 
-def bounce_frames(icon, count=40, size=76):
-    """预先算好一轮弹跳：落地压扁、起跳拉长、空中回弹。返回 [(图像, 离地高度 0~1)]。"""
+def wobble_curve(x):
+    """正弦波，但在最扁和最高两头多停一会儿，更有“啪叽”一下的感觉。"""
+    v = math.sin(x)
+    return math.copysign(abs(v) ** 0.6, v)
+
+
+def jelly_frames(icon, amp, count=24, size=76):
+    """预先算好一轮果冻抖：底边钉住不动，面积不变地压扁、拉高。"""
     from PIL import Image
     frames = []
     for i in range(count):
-        phase = i / count
-        height = math.sin(math.pi * phase)
-        squash = 0.31 * math.exp(-((min(phase, 1 - phase) / 0.07) ** 2)) - 0.12 * math.sin(2 * math.pi * phase) ** 2
-        dims = (round(size * (1 + squash)), round(size / (1 + squash)))
-        frames.append((icon.resize(dims, Image.Resampling.LANCZOS), height))
+        k = 1 + amp * wobble_curve(2 * math.pi * i / count)
+        dims = (max(1, round(size * k)), max(1, round(size / k)))
+        frames.append(icon.resize(dims, Image.Resampling.LANCZOS))
     return frames
 
 
@@ -359,7 +364,7 @@ def run(preview):
 
     global tab
     tab = Tab(save=not preview)          # 试喝不记账
-    W, H, FLOOR, JUMP = 180, 182, 140, 33
+    W, H, FLOOR = 160, 160, 122
     key = "#010203"
     font = "Microsoft YaHei UI"
 
@@ -389,7 +394,7 @@ def run(preview):
             icon = Image.open(file).convert("RGBA") if file.exists() else default_icon()
         except Exception:
             icon = default_icon()
-        frames[app] = [(ImageTk.PhotoImage(img), h) for img, h in bounce_frames(icon)]
+        frames[app] = [[ImageTk.PhotoImage(img) for img in jelly_frames(icon, amp)] for amp in AMPS]
 
     length = clip_seconds()
     state = {"app": None, "started": 0.0, "phase": 0.0, "last": 0.0, "combo": 0, "cup": 0}
@@ -439,13 +444,11 @@ def run(preview):
                     return
             else:
                 combo = state["combo"]
-                speed = min(1 + 0.25 * (combo - 1), 2.5)       # 越连越嗨
-                lift = JUMP * min(1 + 0.15 * (combo - 1), 1.6)
-                state["phase"] = (state["phase"] + (now - state["last"]) * speed / BOUNCE) % 1
+                speed = min(1 + 0.25 * (combo - 1), 2.0)       # 越连越嗨，抖得越快越猛
+                state["phase"] = (state["phase"] + (now - state["last"]) * speed / WOBBLE) % 1
                 state["last"] = now
-                image, height = frames[app][int(state["phase"] * len(frames[app]))]
-                canvas.itemconfigure(sprite, image=image)
-                canvas.coords(sprite, W // 2, FLOOR - lift * height)
+                level = frames[app][min(combo, len(AMPS)) - 1]
+                canvas.itemconfigure(sprite, image=level[int(state["phase"] * len(level))])
         root.after(25 if state["app"] else 200, tick)
 
     if preview:
