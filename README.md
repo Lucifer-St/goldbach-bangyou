@@ -26,6 +26,10 @@
   <img src="./assets/readme/what-counts.svg" width="100%" alt="哪些算 0.94：0.94、0.94.、(0.94)、零点九四 算；0.941、10.94、1.0.94、0.9400 和 agent 思考过程里的不算">
 </p>
 
+<p align="center">
+  <img src="./assets/readme/mygo-live.png" width="100%" alt="MyGO!!!!! 五人海报与《邦友の酒》30 秒音轨">
+</p>
+
 ## 安装
 
 需要 Windows、Git、Python 3.10+（安装时勾上 tcl/tk）。自动下载歌曲需要 PATH 里有 FFmpeg。
