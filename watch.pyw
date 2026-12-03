@@ -338,7 +338,7 @@ def jelly_frames(icon, amp, count=24, size=76):
 
 def default_icon():
     from PIL import Image
-    with Image.open(BASE / "assets" / "readme" / "kasumi.png") as sticker:
+    with Image.open(BASE / "assets" / "readme" / "kasumi-plush.png") as sticker:
         return sticker.convert("RGBA")
 
 

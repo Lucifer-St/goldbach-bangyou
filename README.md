@@ -46,11 +46,15 @@ python -m venv .venv
 
 ## 换图标
 
+<img src="assets/readme/kasumi-plush.png" width="96" alt="默认彩蛋：坐姿毛绒户山香澄">
+
+触发彩蛋或试听时，右下角的毛绒香澄会坐着回弹。喜欢贴纸画风，也可以选下面三款。
+
 <p align="center">
 <img src="assets/readme/kasumi.png" width="19%" alt="户山香澄">　<img src="assets/readme/hina.png" width="19%" alt="冰川日菜">　<img src="assets/readme/yukina.png" width="19%" alt="凑友希那">
 </p>
 
-默认由户山香澄登场。想换成冰川日菜或凑友希那，把上图对应的 `assets/readme/hina.png` 或 `yukina.png` 复制为下列客户端图标即可。
+从左到右分别是户山香澄、冰川日菜、凑友希那，对应 `assets/readme/` 下的 `kasumi.png`、`hina.png`、`yukina.png`。
 
 在 `assets/` 里放 `Codex.png`、`Claude.png`、`DeepSeek.png`、`Antigravity.png`（试听用的是 `预览.png`），就会替换默认的香澄。
 
@@ -80,4 +84,4 @@ python -m pytest tests
 音乐：[⚡️邦友の酒⚡️](https://www.bilibili.com/video/BV1VGYR6bECg/)　动画灵感：[我做了一个让软件变Q弹的程序](https://www.bilibili.com/video/BV1Hupg64Eh7/)
 
 
-角色立绘来自 [BanG Dream! MyGO!!!!! 官方专题](https://bang-dream.bushimo.jp/mygo/)。三张 Q 版贴纸为 AI 绘制的同人插画。本项目为非官方粉丝作品。
+角色立绘来自 [BanG Dream! MyGO!!!!! 官方专题](https://bang-dream.bushimo.jp/mygo/)。Q 版贴纸和毛绒香澄图标均为 AI 生成的同人素材。本项目为非官方粉丝作品。
