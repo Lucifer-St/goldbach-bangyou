@@ -1,6 +1,7 @@
 AGENTS.md
 MEMORY.md
-assets/
+assets/*
+!assets/readme/
 .venv/
 __pycache__/
 .pytest_cache/
