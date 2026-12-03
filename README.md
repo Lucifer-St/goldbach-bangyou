@@ -1,6 +1,17 @@
-![0.94 · 邦友の酒。MyGO!!!!! 五人演出海报，出现触发数字就播放音乐并让 Agent 图标抖动 30 秒。](assets/readme/mygo-live.png)
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="0.94 · 邦友の酒：agent 一说出 0.94，Windows 右下角就放歌、图标果冻抖 30 秒">
+</p>
 
-## 算到 0.94，就喝一杯
+<p align="center">
+  哥德巴赫攻略组的整活 skill。<br>
+  研究做着做着，算出来一个 <b>0.94</b>，那就喝一杯。
+</p>
+
+<p align="center">
+  <img src="./assets/readme/ritual.svg" width="100%" alt="它怎么运作：会话里出现 0.94 → 确认是本项目且确实是 0.94 → 放《邦友の酒》、图标原地果冻抖 → 30 秒后自动停，台账记一杯">
+</p>
+
+## 这是什么
 
 一个在后台待着的 Windows 小程序。它只读本机 agent 的会话记录，运行时不联网，也不会改你的项目文件。这个项目（含子目录）的会话里一出现 0.94，它就：
 
@@ -11,7 +22,9 @@
 
 支持 **Claude Code、Codex、DeepSeek Harness、Antigravity CLI**。
 
-触发示例：`0.94`、`(0.94)`、零点九四。像 `0.941`、`10.94`、`0.9400` 这样的写法会跳过。
+<p align="center">
+  <img src="./assets/readme/what-counts.svg" width="100%" alt="哪些算 0.94：0.94、0.94.、(0.94)、零点九四 算；0.941、10.94、1.0.94、0.9400 和 agent 思考过程里的不算">
+</p>
 
 ## 安装
 
@@ -46,17 +59,7 @@ python -m venv .venv
 
 ## 换图标
 
-<img src="assets/readme/kasumi-plush.png" width="96" alt="默认彩蛋：坐姿毛绒户山香澄">
-
-触发彩蛋或试听时，右下角的毛绒香澄会坐着回弹。喜欢贴纸画风，也可以选下面三款。
-
-<p align="center">
-<img src="assets/readme/kasumi.png" width="19%" alt="户山香澄">　<img src="assets/readme/hina.png" width="19%" alt="冰川日菜">　<img src="assets/readme/yukina.png" width="19%" alt="凑友希那">
-</p>
-
-从左到右分别是户山香澄、冰川日菜、凑友希那，对应 `assets/readme/` 下的 `kasumi.png`、`hina.png`、`yukina.png`。
-
-在 `assets/` 里放 `Codex.png`、`Claude.png`、`DeepSeek.png`、`Antigravity.png`（试听用的是 `预览.png`），就会替换默认的香澄。
+在 `assets/` 里放 `Codex.png`、`Claude.png`、`DeepSeek.png`、`Antigravity.png`（试听用的是 `预览.png`），就会替换默认的九四酱。
 
 ## 出问题了？
 
@@ -82,6 +85,3 @@ python -m pytest tests
 ## 致谢
 
 音乐：[⚡️邦友の酒⚡️](https://www.bilibili.com/video/BV1VGYR6bECg/)　动画灵感：[我做了一个让软件变Q弹的程序](https://www.bilibili.com/video/BV1Hupg64Eh7/)
-
-
-角色立绘来自 [BanG Dream! MyGO!!!!! 官方专题](https://bang-dream.bushimo.jp/mygo/)。Q 版贴纸和毛绒香澄图标均为 AI 生成的同人素材。本项目为非官方粉丝作品。
