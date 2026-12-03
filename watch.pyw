@@ -337,13 +337,9 @@ def jelly_frames(icon, amp, count=24, size=76):
 
 
 def default_icon():
-    from PIL import Image, ImageDraw
-    icon = Image.new("RGBA", (96, 96))
-    draw = ImageDraw.Draw(icon)
-    draw.rounded_rectangle((6, 6, 90, 90), radius=23, fill="#242739")
-    draw.line([(23, 70), (48, 26), (73, 70)], fill="#82bfff", width=10, joint="curve")
-    draw.ellipse((62, 14, 78, 30), fill="#ffd166")   # 一点腮红似的酒意
-    return icon
+    from PIL import Image
+    with Image.open(BASE / "assets" / "readme" / "kasumi.png") as sticker:
+        return sticker.convert("RGBA")
 
 
 def work_area(root):
